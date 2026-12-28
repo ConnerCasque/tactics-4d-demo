@@ -1,8 +1,12 @@
 # Tactics 4D
 
-**[Download the Linux x86-64 demo](https://github.com/ConnerCasque/tactics-4d-demo/releases/latest/download/Tactics4D-Demo-Linux-v0.1.0.zip)** | [Release notes and checksum](https://github.com/ConnerCasque/tactics-4d-demo/releases/latest)
+**[Download the Linux x86-64 demo](https://github.com/ConnerCasque/tactics-4d-demo/releases/latest/download/Tactics4D-Demo-Linux-v0.1.1.zip)** | [Release notes and checksum](https://github.com/ConnerCasque/tactics-4d-demo/releases/latest)
 
 Extract the ZIP, open a terminal in the extracted folder and run **sh Launch.sh**. No Steam, Rust or Godot installation is needed.
+
+### New in v0.1.1
+
+Press **G** to switch to Dots. The dots now fade evenly around the selected unit as you orbit. Hold the camera still to see the stars drift at three different speeds.
 
 ### Playtest guide
 
