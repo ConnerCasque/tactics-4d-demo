@@ -18,9 +18,10 @@ the second setting is a "one face" labeled -> Facing / Cardinal. This means you 
     Facing +X        Facing +X
     
 The next diagram is a side attack
-             +X--->
++X --->
+
              [A ](0X)
-              v
+               v
                |
                |
                v
