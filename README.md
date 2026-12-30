@@ -1,71 +1,117 @@
-# Tactics 4D
+## Over View
+This is 4 spiral dimensions tactics game. Final Fantasy Tactics is a 2 spiatial dimensions game.
+What that means is in FFT, an unit needs to be at the "quadrants" (X,Y) and an attack needs to match those same 2 quardents for an attack to land.
+in 3D a unit at position (X,Y,Z) would not be hit by an attack with a position of (X,Y,Z-1), because the attack would miss along the Z axis.
+The same in true for 4D. if a unit is at (X,Y,Z,C +1) and you try to attack at (X,Y,Z,C-1) the attack will miss.
 
-You control a sphere and a pyramid in a turn-based fight on a four-dimensional grid. Take out every orange enemy before you lose both of your units.
+## Flanking
 
-## Play the demo (v0.1.4)
+There are 3 "facing" setting. The first is a "no flanking mode" Labeled -> Facing/off. This means the game does not care what direction you attack from all damage is the same.
 
-Extract the whole ZIP and keep the files together. You don't need Steam, Godot or Rust to play.
+the second setting is a "one face" labeled -> Facing / Cardinal. This means you choose one axis and choose to face in the + or - of that direction. if the attacking unit is behind an other unit, and the y are both "facing" the same direction(IE: the are both +X) that is a back stab as shown in the diagram below. 
 
-| Download | How to start | Checksum |
-| --- | --- | --- |
-| [Windows (x86-64)](https://github.com/ConnerCasque/tactics-4d-demo/releases/download/v0.1.4/Tactics4D-Demo-Windows-v0.1.4.zip) | Double-click `Tactics4D.exe`. | [SHA-256](https://github.com/ConnerCasque/tactics-4d-demo/releases/download/v0.1.4/Tactics4D-Demo-Windows-v0.1.4.zip.sha256) |
-| [Linux (x86-64)](https://github.com/ConnerCasque/tactics-4d-demo/releases/download/v0.1.4/Tactics4D-Demo-Linux-v0.1.4.zip) | Open a terminal in the extracted folder and run `sh Launch.sh`. | [SHA-256](https://github.com/ConnerCasque/tactics-4d-demo/releases/download/v0.1.4/Tactics4D-Demo-Linux-v0.1.4.zip.sha256) |
+              +X --->
 
-## Try this before you move
+    [A >] ---------> [D >]
 
-Click **+3** on the colored scale on the right. The faint orange cube turns solid and your units fade. Press **Home** to get back to your sphere.
+    Attacker         Defender
+    Facing +X        Facing +X
+    
+The next diagram is a side attack
+             +X--->
+             [A ](0X)
+              v
+               |
+               |
+               v
+             [D >](+X)
 
-Nobody moved. You just switched between two 3D slices of the board. The fourth coordinate, **C**, tells you which slice a unit is on. Your units start at C = 0 and the cube starts at C = +3.
+I phrase this strangely because things get much stranger in the next flanking option.
 
-The scale shows your units on the left and enemies on the right. If one of your units looks like a ghost, click it to find out which slice it's on.
+The third setting has 2 axis of rotation, something possible because of the 4th spatial dimension. This is labeled -> Facing/Double
+the basics are, you have 2 backs/ fronts. this means you can have combinations of flanks leading to situations like these
 
-## Your first round
 
-The nearest enemy starts six steps away. You can move two steps each round, so you'll need to close the gap first.
+DOUBLE FACING — BACKSTAB
 
-1. Find the sphere with the white ring. Click **Move**, then click a dot toward the orange sphere.
-2. You can try as many dots as you like within two steps of your starting cell. **Undo Move** backs up one move. The gold dot marks your starting cell.
-3. Click **Confirm Move**, then **Wait**. With the default rules, pick a direction to guard and click **Confirm**.
-4. Take the pyramid's turn. Then the enemies get theirs.
+    +Y
+     ^
+     |
+     |                [D +X +Y]
+     |               /
+     |              /
+     |             /
+     |    [A +X +Y]
+     |
+     +---------------------------> +X
 
-You can split those two steps across axes. To take one step along C and one along X, click **Move**, pick the next slice on the scale, then click a dot one step away along X.
+    Attacker          Defender
+    Facing +X +Y      Facing +X +Y
 
-Switching units discards an unconfirmed move. If you click **Wait** with a move pending, the game asks whether to keep it.
 
-## Attacking
+DOUBLE FACING — REAR FLANK
 
-Click **Attack** to see what you can hit within two steps. Other units don't block attacks. If a number on the C scale has a red border, click it to see the target on that slice.
+    +Y
+     ^
+     |
+     |
+     |  [A +X +Y] -------> [D +X +Y]
+     |
+     |
+     +------------------------------> +X
 
-**Aim for the red enemy.** A red dot can be an empty cell. Each line matches its dot, and by default the dots closest to the camera are blue while the farthest are red. Hover over an enemy in range to preview the damage, then click to attack.
+    Attacker              Defender
+    Facing +X +Y          Facing +X +Y
 
-You can move and attack in either order. **Attacking locks in any move you're previewing.** Doing both ends that unit's turn. Use **Wait** to skip an action.
 
-**Where did the extra enemy come from?** An enemy that moves but still can't attack has a 30% chance to split. It needs an even number of hit points and an empty neighboring cell. A 6 HP enemy splits into two 3 HP enemies. The new one acts next round.
+DOUBLE FACING — MIXED FLANK
 
-## Facing
+    +Y
+     ^
+     |    [A +X -Y]
+     |             \
+     |              \
+     |               \
+     |                [D +X +Y]
+     |
+     +---------------------------> +X
 
-Open **Cardinal Demo** beside **Reset** and compare steps 5 and 6. Neither piece moves, but the cube turns to face +C. The same hit now deals 3 damage instead of 4. Press **Esc** to return to your fight.
+    Attacker          Defender
+    Facing +X -Y      Facing +X +Y
 
-Attacking sets your facing for the rest of the turn, even if you move afterward. If you haven't attacked, **Wait** lets you choose your guard. The dots then show how much damage you'd take from each position.
 
-Changing **Facing** at the top of the screen restarts the fight and saves your choice.
+DOUBLE FACING — FRONTAL ATTACK
 
-- **Cardinal** (default) lets you guard one direction. Front hits, including diagonals, deal 3 damage. Side hits deal 4, rear diagonals 5 and backstabs 6.
-- **Double** lets you guard two directions on different axes. Say you guard +X and +C. A hit from (+X, +C) deals 2 damage. A hit from (−X, −C) deals 6. If the attacker is behind you on one of those axes and level with you on the other, you take 5. All other hits deal 3.
-- **Off** makes every hit deal 3 damage.
+    +Y
+     ^
+     |
+     |                [A -X -Y]
+     |               /
+     |              /
+     |             /
+     |    [D +X +Y]
+     |
+     +---------------------------> +X
 
+    Attacker          Defender
+    Facing -X -Y      Facing +X +Y
+
+    These options can happen in any pair of the 4 dimensions.
+
+    If you have another Questions, please message me on Discord.
+
+
+ 
 ## Controls
 
 | Control | Action |
 | --- | --- |
 | Left-click | Select a unit, destination or target on the current slice |
-| Right-drag | Orbit the board |
+| Right-drag | camera controls |
 | Mouse wheel | Zoom |
 | **1** / **2** / **3** / **4** | Choose which axis to browse (X, Y, Z or C) |
-| **Page Up** / **Page Down** | Step through slices on that axis |
+| **Page Up** / **Page Down** | Step through C dimension on that axis |
 | **Home** | Return to the selected unit's slice |
 | **Esc** | Leave targeting, cancel guard selection or exit the walkthrough |
-| **G** | Cycle through Wireframe, Glass, Tactical and Dots |
 | **Reset** | Restart the fight with the same camera and grid style |
 
-If the grid gets in the way, press **G** until you reach **Tactical**. Open **Experimental** at the bottom of the screen to adjust line thickness, dot size, depth colors, ghost blur and wall lighting.
