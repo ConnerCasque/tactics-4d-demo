@@ -1,6 +1,6 @@
 ## Over View
-This is 4 spiral dimensions tactics game. Final Fantasy Tactics is a 2 spiatial dimensions game.
-What that means is in FFT, an unit needs to be at the "quadrants" (X,Y) and an attack needs to match those same 2 quardents for an attack to land.
+This is 4 spiral dimensions tactics game. Final Fantasy Tactics is a 2 spatial dimensions game.
+What that means is in FFT, an unit needs to be at the "quadrants" (X,Y) and an attack needs to match those same 2 quadrants for an attack to land.
 in 3D a unit at position (X,Y,Z) would not be hit by an attack with a position of (X,Y,Z-1), because the attack would miss along the Z axis.
 The same in true for 4D. if a unit is at (X,Y,Z,C +1) and you try to attack at (X,Y,Z,C-1) the attack will miss.
 
