@@ -1,9 +1,9 @@
-# Tactics 4D | Demo v0.1.2
+# Tactics 4D | Demo v0.1.3
 
 Extract the entire ZIP before playing. Keep all files together. No Steam, Godot or Rust installation required.
 
-- [Download Windows x86-64](https://github.com/ConnerCasque/tactics-4d-demo/releases/download/v0.1.2/Tactics4D-Demo-Windows-v0.1.2.zip)  Run Tactics4D.exe. [SHA-256](https://github.com/ConnerCasque/tactics-4d-demo/releases/download/v0.1.2/Tactics4D-Demo-Windows-v0.1.2.zip.sha256)
-- [Download Linux x86-64](https://github.com/ConnerCasque/tactics-4d-demo/releases/download/v0.1.2/Tactics4D-Demo-Linux-v0.1.2.zip)  Open a terminal in the extracted folder and run sh Launch.sh. [SHA-256](https://github.com/ConnerCasque/tactics-4d-demo/releases/download/v0.1.2/Tactics4D-Demo-Linux-v0.1.2.zip.sha256)
+- [Download Windows x86-64](https://github.com/ConnerCasque/tactics-4d-demo/releases/download/v0.1.3/Tactics4D-Demo-Windows-v0.1.3.zip)  Run Tactics4D.exe. [SHA-256](https://github.com/ConnerCasque/tactics-4d-demo/releases/download/v0.1.3/Tactics4D-Demo-Windows-v0.1.3.zip.sha256)
+- [Download Linux x86-64](https://github.com/ConnerCasque/tactics-4d-demo/releases/download/v0.1.3/Tactics4D-Demo-Linux-v0.1.3.zip)  Open a terminal in the extracted folder and run sh Launch.sh. [SHA-256](https://github.com/ConnerCasque/tactics-4d-demo/releases/download/v0.1.3/Tactics4D-Demo-Linux-v0.1.3.zip.sha256)
 
 ## Playtest guide
 
@@ -34,3 +34,12 @@ In Attack, hover over an in-range enemy to see its guard, expected damage and yo
 ## Facing walkthrough
 
 During a player turn, choose Cardinal Demo beside Reset. Back and Next step through nine examples. Replay returns to the start. Orbit and zoom freely. Exit Demo or Esc restores the encounter. The sphere coordinates are in X, Y, Z, C order relative to the cube. The walkthrough always uses Cardinal rules and leaves the current game unchanged.
+
+## Experimental depth effects
+
+Open Experimental at the bottom of the screen. Scroll to see all controls. Effects start off and your preferences are saved. Reset Defaults restores the original view.
+
+- Try Exaggerated Perspective for a stronger difference in apparent size between near and far cells.
+- Right-drag with Lenticular Effect enabled to reveal ghost units as you orbit. Dimensional Depth of Field softens ghosts on more distant slices.
+- Choose Move or Attack to see Box Scaling, Box Ripple and Depth Color Gradient. The closest box starts blue and the farthest ends red. Each effect has its own reverse switch.
+- Enable Boundary Light Waves to see soft light across the walls. Turn off Continuous Motion to freeze the waves while keeping camera parallax.
