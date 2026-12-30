@@ -18,14 +18,15 @@ the second setting is a "one face" labeled -> Facing / Cardinal. This means you 
     Facing +X        Facing +X
     
 The next diagram is a side attack
-+X --->
-
-             [A ](0X)
-               v
-               |
-               |
-               v
-             [D >](+X)
+```text
+           +X --->   
+           [A ](0X)
+              v
+              |
+              |
+              v
+           [D >](+X)
+```
 
 I phrase this strangely because things get much stranger in the next flanking option.
 
