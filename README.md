@@ -98,9 +98,9 @@ DOUBLE FACING — FRONTAL ATTACK
     Attacker          Defender
     Facing -X -Y      Facing +X +Y
 
-    These options can happen in any pair of the 4 dimensions.
+These options can happen in any pair of the 4 dimensions.
 
-    If you have another Questions, please message me on Discord.
+If you have another Questions, please message me on Discord.
 
 
  
