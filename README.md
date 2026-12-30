@@ -8,7 +8,7 @@ The same in true for 4D. if a unit is at (X,Y,Z,C +1) and you try to attack at (
 
 There are 3 "facing" setting. The first is a "no flanking mode" Labeled -> Facing/off. This means the game does not care what direction you attack from all damage is the same.
 
-the second setting is a "one face" labeled -> Facing / Cardinal. This means you choose one axis and choose to face in the + or - of that direction. if the attacking unit is behind an other unit, and the y are both "facing" the same direction(IE: the are both +X) that is a back stab as shown in the diagram below. 
+the second setting is a "one face" labeled -> Facing / Cardinal. This means you choose one axis and choose to face in the + or - of that direction. if the attacking unit is behind an other unit, and they are both "facing" the same direction(IE: the are both +X) that is a back stab as shown in the diagram below. 
 
               +X --->
 
