@@ -1,42 +1,71 @@
-# Tactics 4D | Demo v0.1.4
+# Tactics 4D
 
-Extract the entire ZIP before playing. Keep all files together. No Steam, Godot or Rust installation required.
+You control a sphere and a pyramid in a turn-based fight on a four-dimensional grid. Take out every orange enemy before you lose both of your units.
 
-- [Download Windows x86-64](https://github.com/ConnerCasque/tactics-4d-demo/releases/download/v0.1.4/Tactics4D-Demo-Windows-v0.1.4.zip)  Run Tactics4D.exe. [SHA-256](https://github.com/ConnerCasque/tactics-4d-demo/releases/download/v0.1.4/Tactics4D-Demo-Windows-v0.1.4.zip.sha256)
-- [Download Linux x86-64](https://github.com/ConnerCasque/tactics-4d-demo/releases/download/v0.1.4/Tactics4D-Demo-Linux-v0.1.4.zip)  Open a terminal in the extracted folder and run sh Launch.sh. [SHA-256](https://github.com/ConnerCasque/tactics-4d-demo/releases/download/v0.1.4/Tactics4D-Demo-Linux-v0.1.4.zip.sha256)
+## Play the demo (v0.1.4)
 
-## Playtest guide
+Extract the whole ZIP and keep the files together. You don't need Steam, Godot or Rust to play.
 
-Press G or click the Grid button to cycle through Wireframe, Glass, Tactical and Dots. Tactical shows occupied cells and legal moves on the current slice. Dots adds gently moving points at the cell centers behind those same outlines. The boundary and ghosts remain visible. The game remembers your choice.
+| Download | How to start | Checksum |
+| --- | --- | --- |
+| [Windows (x86-64)](https://github.com/ConnerCasque/tactics-4d-demo/releases/download/v0.1.4/Tactics4D-Demo-Windows-v0.1.4.zip) | Double-click `Tactics4D.exe`. | [SHA-256](https://github.com/ConnerCasque/tactics-4d-demo/releases/download/v0.1.4/Tactics4D-Demo-Windows-v0.1.4.zip.sha256) |
+| [Linux (x86-64)](https://github.com/ConnerCasque/tactics-4d-demo/releases/download/v0.1.4/Tactics4D-Demo-Linux-v0.1.4.zip) | Open a terminal in the extracted folder and run `sh Launch.sh`. | [SHA-256](https://github.com/ConnerCasque/tactics-4d-demo/releases/download/v0.1.4/Tactics4D-Demo-Linux-v0.1.4.zip.sha256) |
 
-Left-click a solid sphere or pyramid to select it. A white ring and cell outline mark the selection. Straight lines and filled dots show available moves. Two units may share any three coordinates. A move into an occupied four-dimensional cell is blocked.
+## Try this before you move
 
-Player colors indicate C. Circles and triangles on the left track the sphere and pyramid. Orange squares and circles on the right track enemy cubes and spheres. Split enemies inherit their parent's shape. The nearest enemy starts six steps away. Clicking a ghost tells you which slice to browse before selecting it. A solid unit takes priority over a ghost at the same projected position. Home returns to the selected unit’s slice.
+Click **+3** on the colored scale on the right. The faint orange cube turns solid and your units fade. Press **Home** to get back to your sphere.
 
-Choose Move and click highlighted cells repeatedly. The range stays within two shared X, Y, Z and C steps of the round-start cell (gold when available). Bright gauge levels indicate reachable depths and the unit's current depth. Escape exits Move. Switching units discards the current preview. Confirm Move locks it in. Undo Move reverses one move at a time while the return path is clear. Wait asks whether to keep a pending preview. When both finish, their current cells become the next round's origins. Attack marks all cells within two shared steps across X, Y, Z and C, even through occupied cells. Empty cells are preview-only. Enemies turn bright red in range. Browse to the target slice and click the red enemy. Clicking a valid enemy confirms any pending move and attacks. Damage depends on the Facing setting. Both players and the first enemy start at 10 HP. Hits flash white and show HP lost for about 0.8 seconds before play continues or defeated units disappear. Victory or defeat restarts the encounter after three seconds. Reset restarts immediately and keeps the camera and grid style. Right drag and zoom work during enemy turns. After both players finish, enemies pursue and attack in sequence. An enemy that moved but still cannot attack has a 30% chance to split if its HP is even and a neighboring cell is free. Each half starts full at half the previous current HP. Copies act next round. Attack and Confirm Move in either order to finish automatically.
+Nobody moved. You just switched between two 3D slices of the board. The fourth coordinate, **C**, tells you which slice a unit is on. Your units start at C = 0 and the cube starts at C = +3.
 
-Keys 1–4 hide X, Y, Z or C. Page Up/Down browse the hidden axis. Click a color to browse C. The arrow tracks the piece's C coordinate even when another axis is hidden. Right drag orbits and scroll zooms.
+The scale shows your units on the left and enemies on the right. If one of your units looks like a ghost, click it to find out which slice it's on.
 
-The Rust radius constant sets the same bounds for all axes. Radius 5 gives 11 levels per axis and 14,641 cells.
+## Your first round
+
+The nearest enemy starts six steps away. You can move two steps each round, so you'll need to close the gap first.
+
+1. Find the sphere with the white ring. Click **Move**, then click a dot toward the orange sphere.
+2. You can try as many dots as you like within two steps of your starting cell. **Undo Move** backs up one move. The gold dot marks your starting cell.
+3. Click **Confirm Move**, then **Wait**. With the default rules, pick a direction to guard and click **Confirm**.
+4. Take the pyramid's turn. Then the enemies get theirs.
+
+You can split those two steps across axes. To take one step along C and one along X, click **Move**, pick the next slice on the scale, then click a dot one step away along X.
+
+Switching units discards an unconfirmed move. If you click **Wait** with a move pending, the game asks whether to keep it.
+
+## Attacking
+
+Click **Attack** to see what you can hit within two steps. Other units don't block attacks. If a number on the C scale has a red border, click it to see the target on that slice.
+
+**Aim for the red enemy.** A red dot can be an empty cell. Each line matches its dot, and by default the dots closest to the camera are blue while the farthest are red. Hover over an enemy in range to preview the damage, then click to attack.
+
+You can move and attack in either order. **Attacking locks in any move you're previewing.** Doing both ends that unit's turn. Use **Wait** to skip an action.
+
+**Where did the extra enemy come from?** An enemy that moves but still can't attack has a 30% chance to split. It needs an even number of hit points and an empty neighboring cell. A 6 HP enemy splits into two 3 HP enemies. The new one acts next round.
 
 ## Facing
 
-Choose Facing at the top of the board. Confirming a change restarts the encounter and saves the setting.
+Open **Cardinal Demo** beside **Reset** and compare steps 5 and 6. Neither piece moves, but the cube turns to face +C. The same hit now deals 3 damage instead of 4. Press **Esc** to return to your fight.
 
-- **Off** deals 3 damage for every hit.
-- **Cardinal** (default) guards one signed axis. Front, front diagonal, side, rear diagonal and back hits deal 3, 3, 4, 5 and 6.
-- **Double** guards two different signed axes. For example, guarding +X and +C reduces a hit from +X+C to 2. A hit from -X-C deals 6. A rear hit with the other guarded axis neutral deals 5. Everything else deals 3, including +X-C and straight +X. Distance along a single axis never counts as two directions.
+Attacking sets your facing for the rest of the turn, even if you move afterward. If you haven't attacked, **Wait** lets you choose your guard. The dots then show how much damage you'd take from each position.
 
-Choose Wait before attacking to set a guard. Click a selected direction to clear it or its opposite to reverse it. Browse slices to see the colored damage preview. Confirm ends the turn. Cancel or Esc returns to the previous action. White and cyan arrows show facing, with a signed label for a hidden direction.
+Changing **Facing** at the top of the screen restarts the fight and saves your choice.
 
-In Attack, hover over an in-range enemy to see its guard, expected damage and your resulting facing. Attacking locks that facing through any later movement this turn. Ties favor the current guard, then X, Y, Z, C order. Enemies face the player they attack or pursue. Split copies inherit the parent's guard.
+- **Cardinal** (default) lets you guard one direction. Front hits, including diagonals, deal 3 damage. Side hits deal 4, rear diagonals 5 and backstabs 6.
+- **Double** lets you guard two directions on different axes. Say you guard +X and +C. A hit from (+X, +C) deals 2 damage. A hit from (−X, −C) deals 6. If the attacker is behind you on one of those axes and level with you on the other, you take 5. All other hits deal 3.
+- **Off** makes every hit deal 3 damage.
 
-## Facing walkthrough
+## Controls
 
-During a player turn, choose Cardinal Demo beside Reset. Back and Next step through nine examples. Replay returns to the start. Orbit and zoom freely. Exit Demo or Esc restores the encounter. The sphere coordinates are in X, Y, Z, C order relative to the cube. The walkthrough always uses Cardinal rules and leaves the current game unchanged.
+| Control | Action |
+| --- | --- |
+| Left-click | Select a unit, destination or target on the current slice |
+| Right-drag | Orbit the board |
+| Mouse wheel | Zoom |
+| **1** / **2** / **3** / **4** | Choose which axis to browse (X, Y, Z or C) |
+| **Page Up** / **Page Down** | Step through slices on that axis |
+| **Home** | Return to the selected unit's slice |
+| **Esc** | Leave targeting, cancel guard selection or exit the walkthrough |
+| **G** | Cycle through Wireframe, Glass, Tactical and Dots |
+| **Reset** | Restart the fight with the same camera and grid style |
 
-## Targeting and depth
-
-Move, Attack and facing use lines and dots. Hover a Move or Attack destination to highlight it in white. Experimental controls line thickness, dot size and line opacity. Depth Color Gradient starts enabled and colors each line to match its dot, from blue at the nearest visible destination to red at the farthest. Gold return points, red enemy targets and facing colors take priority.
-
-Experimental also includes Dimensional Depth of Field for ghosts and Boundary Light Waves with optional Continuous Motion.
+If the grid gets in the way, press **G** until you reach **Tactical**. Open **Experimental** at the bottom of the screen to adjust line thickness, dot size, depth colors, ghost blur and wall lighting.
