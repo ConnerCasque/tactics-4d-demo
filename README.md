@@ -1,14 +1,14 @@
-## Over View
-This is 4 spiral dimensions tactics game. Final Fantasy Tactics is a 2 spatial dimensions game.
+## Overview
+This is 4-spatial-dimensions tactics game. Final Fantasy Tactics is a 2-spatial-dimensions game.
 What that means is in FFT, an unit needs to be at the "quadrants" (X,Y) and an attack needs to match those same 2 quadrants for an attack to land.
-in 3D a unit at position (X,Y,Z) would not be hit by an attack with a position of (X,Y,Z-1), because the attack would miss along the Z axis.
-The same in true for 4D. if a unit is at (X,Y,Z,C +1) and you try to attack at (X,Y,Z,C-1) the attack will miss.
+In 3D, a unit at position (X,Y,Z+1) would not be hit by an attack with a position of (X,Y,Z-1), because the attack would miss along the Z axis.
+The same is true for 4D. If a unit is at (X,Y,Z,C+1) and you try to attack at (X,Y,Z,C-1) the attack will miss.
 
 ## Flanking
 
-There are 3 "facing" setting. The first is a "no flanking mode" Labeled -> Facing/off. This means the game does not care what direction you attack from all damage is the same.
+There are 3 "facing" settings. The first is a "no flanking mode", labeled -> "Facing / off". This means the game does not care what direction you attack from and all damage is the same.
 
-the second setting is a "one face" labeled -> Facing / Cardinal. This means you choose one axis and choose to face in the + or - of that direction. if the attacking unit is behind an other unit, and they are both "facing" the same direction(IE: the are both +X) that is a back stab as shown in the diagram below. 
+The second setting is a "one face mode" labeled -> "Facing / Cardinal". This means you choose one axis and choose to face in the + or - of that direction. If the attacking unit is behind an other unit, and they are both "facing" the same direction (IE: the are both +X) that is a backstab as shown in the diagram below. 
 
               +X --->
 
@@ -30,8 +30,8 @@ The next diagram is a side attack
 
 I phrase this strangely because things get much stranger in the next flanking option.
 
-The third setting has 2 axis of rotation, something possible because of the 4th spatial dimension. This is labeled -> Facing/Double
-the basics are, you have 2 backs/ fronts. this means you can have combinations of flanks leading to situations like these
+The third setting has 2 axis of rotation, something possible because of the 4th spatial dimension. This is labeled -> "Facing / Double".
+The basics are: you have 2 backs/fronts. This means you can have combinations of flanks leading to situations like these:
 
 
 DOUBLE FACING — BACKSTAB
@@ -100,7 +100,7 @@ DOUBLE FACING — FRONTAL ATTACK
 
 These options can happen in any pair of the 4 dimensions.
 
-If you have another Questions, please message me on Discord.
+If you have another questions, please message me on Discord.
 
 
  
